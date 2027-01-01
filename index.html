@@ -91,11 +91,11 @@ h2{font-weight:300;font-size:clamp(28px,8vw,44px);text-transform:uppercase;lette
 .kinds button{border-bottom:1px solid transparent}.kinds button.on{border-color:var(--ink);font-weight:400}
 .bar{display:flex;justify-content:space-between;align-items:center;font-weight:300;font-size:13px;margin:14px 0}
 .bar select{border:0;background:none;font-size:13px;text-align:right}
-.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 12px}
-@media(min-width:720px){.shelf{grid-template-columns:repeat(4,1fr)}}
-.item{display:flex;flex-direction:column}
-.pack{background:var(--tile);aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;padding:14% 8% 10%}
-.pack svg{height:100%;width:100%}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+@media(min-width:720px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.item{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.pack{background:var(--tile);aspect-ratio:4/5;position:relative}
+.pack svg{position:absolute;left:8%;top:11.2%;width:84%;height:80.8%}
 .item p{font-size:17px;line-height:1.14;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:58px}
 .price{margin:5px 0 10px}
 .item .add{margin-top:auto;border:1px solid var(--ink);padding:9px;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
