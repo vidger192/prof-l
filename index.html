@@ -110,7 +110,7 @@ dialog{border:0;padding:0;width:min(460px,100vw);max-width:100vw;height:100%;max
 dialog::backdrop{background:#0006}
 .check{padding:22px 20px 40px;position:relative}
 .check h3{font-weight:300;font-size:24px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
-.x{position:absolute;right:16px;top:18px;font-size:26px;font-weight:300;line-height:1}
+.x{position:absolute;right:16px;top:18px;font-size:26px;font-weight:300;line-height:1;outline:0}
 .pos{border-bottom:1px solid var(--line);padding:13px 0}
 .pos>span{font-size:18px;line-height:1.15;display:block}
 .pos div{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
@@ -122,31 +122,34 @@ dialog::backdrop{background:#0006}
 .agree input{accent-color:var(--ink)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:10px 20px;z-index:9;transition:transform .25s;white-space:nowrap;text-transform:uppercase;letter-spacing:.12em;font-size:11.5px}
 #toast.on{transform:translate(-50%,0)}
-#intro{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;touch-action:none;cursor:pointer;transition:opacity .6s,transform .6s}
-#intro[hidden]{display:none}#intro.out{opacity:0;transform:translateY(-28px);pointer-events:none}
-#intro .brand{font-size:clamp(54px,17vw,112px);letter-spacing:.14em;padding-left:.14em;line-height:1;white-space:nowrap}
-#intro .brand span,#intro a,#intro small{opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
-#intro .brand span{display:inline-block}
-#intro i{width:0;height:1px;background:var(--ink);animation:line .8s .9s forwards}
-#intro nav{flex-direction:column;align-items:center;padding:0;font-size:14px}
-#intro a{display:block;padding:11px 30px}
-#intro small{position:absolute;bottom:34px;font-weight:300;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes line{to{width:110px}}
-@media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
-.studio{display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:12px;margin-top:12px;height:min(560px,calc(100svh - 250px));min-height:360px}
-.model{display:flex;flex-direction:column;min-height:0}
-#girl{display:block;width:100%;height:auto}
-#wash{margin:8px 0 0}
-#levels{overflow-y:auto;scrollbar-width:thin;min-height:0}
-#intro .buy{margin-top:-6px;padding:15px 44px}
-@media(max-width:719px){body{overflow-x:clip}.studio{margin-right:-34px}}
-@media(min-width:720px){.studio{grid-template-columns:minmax(0,1fr) 340px;gap:36px;height:min(680px,calc(100svh - 220px))}}
+.hero{text-align:center;padding:30px 0 4px}
+.hero h1{font-weight:300;font-size:clamp(28px,8vw,46px);line-height:1.12;text-transform:uppercase;letter-spacing:.06em}
+.hero p{font-weight:300;margin-top:10px}
+.cta{display:flex;gap:10px;justify-content:center;margin-top:18px}.cta .buy{padding:13px 22px}
+.buy.ghost{background:none;color:var(--ink)}
+.facts{display:flex;justify-content:space-between;list-style:none;margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts li{flex:1;padding:10px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:300}
+.facts li+li{border-left:1px solid var(--line)}
+#palette{padding-top:34px}
+.studio{margin-top:0}
+.model{position:sticky;top:var(--head,84px);z-index:4;height:min(390px,43svh);margin:0 -20px;background:#ececec}
+#girl{display:block;height:100%;aspect-ratio:720/1040;max-width:100%;margin:0 auto;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+#wash{position:absolute;right:12px;bottom:10px;margin:0}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 10px}
+.chips button{flex:none;min-width:38px;padding:6px 8px;border:1px solid var(--line);font-size:13px}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.lock img{height:60px;object-fit:cover}
+.lock{padding-bottom:2px}
+@media(min-width:720px){.studio{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start;margin-top:14px}
+ .model{order:2;margin:0;top:100px;height:min(560px,calc(100svh - 190px))}.cta .buy{min-width:190px}}
+.line{display:block;margin-top:10px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:300}
+.line+p{margin-top:2px!important}
+.price span{font-weight:300;font-size:13px;margin-left:6px}
+.oxr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.oxr b{font-weight:400}.oxr small{display:block;font-weight:300}
 </style>
 </head>
 <body>
-<div id="intro" hidden><div class="brand name"><span style="animation-delay:0.00s">P</span><span style="animation-delay:0.11s">R</span><span style="animation-delay:0.22s">O</span><span style="animation-delay:0.33s">F</span><span style="animation-delay:0.44s">-</span><span style="animation-delay:0.55s">L</span></div><i></i><nav class="up"><a href="#palette" style="animation-delay:1.30s">Палитра</a><a href="#slip" style="animation-delay:1.46s">Подбор</a><a href="#shelf" style="animation-delay:1.62s">Каталог</a><a href="#delivery" style="animation-delay:1.78s">Доставка</a></nav><a class="buy" href="#shelf" style="animation-delay:1.95s">Заказать</a><small style="animation-delay:2.2s">Нажмите, чтобы войти</small></div>
-<script>document.getElementById('intro').hidden=false;document.documentElement.style.overflow='hidden'</script>
 <noscript><p style="padding:20px">Откройте файл в браузере (Chrome, Safari): в предпросмотре каталог не работает.</p></noscript>
 <div class="top">Черновик · заказы пока не принимаются</div>
 <header><div class="wrap">
@@ -157,13 +160,19 @@ dialog::backdrop{background:#0006}
 </div></header>
 
 <main class="wrap">
+  <section class="hero">
+    <h1>Краска и уход ESTEL в Тушино</h1>
+    <p>Самовывоз, курьер по Москве и доставка по России</p>
+    <div class="cta"><a class="buy" href="#shelf">Заказать</a><a class="buy ghost" href="#palette">Подобрать цвет</a></div>
+    <ul class="facts"><li>Официальный дилер</li><li><b id="total"></b> товаров</li><li>Примерка оттенка</li></ul>
+  </section>
   <section id="palette">
     <h2>Палитра</h2>
     <p class="sub">Нажмите на оттенок и посмотрите на волосах</p>
     <div class="tabs" id="fams"></div>
     <div class="studio">
-      <div id="levels"></div>
       <div class="model"><canvas id="girl" width="720" height="1140"></canvas><button class="link" id="wash" hidden>Свой цвет</button></div>
+      <div><div class="chips" id="lvls"></div><div id="levels"></div></div>
     </div>
     <div class="now" id="now"></div>
     <p class="fine">Цвета на экране условные. Точный оттенок смотрите по палитре в магазине.</p>
@@ -185,7 +194,8 @@ dialog::backdrop{background:#0006}
   <footer id="delivery">
     <div class="info"><b>Доставка</b><p>Самовывоз в Тушино, курьер по Москве, СДЭК и Почта России по стране. Стоимость подтверждаем при заказе.</p></div>
     <div class="info"><b>Важно</b><p>Окислители, осветляющие порошки, лаки и муссы доставляем только по Москве или выдаём самовывозом.</p></div>
-    <div class="info"><b>Контакты</b><p>Москва, Тушино. Адрес и телефон уточняются.</p></div>
+    <div class="info"><b>Контакты</b><p>Москва, Тушино. Адрес, телефон и часы работы уточняются.</p></div>
+    <div class="info"><b>Оплата</b><p>Способы оплаты уточняются.</p></div>
     <div class="info"><b>Документы</b><p>Оферта и политика персональных данных в разработке.</p></div>
     <p class="end name">PROF-L</p>
   </footer>
@@ -219,8 +229,8 @@ let sel=null,seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 /* ---------- палитра ---------- */
 const dyes=P.filter(p=>p.s);
 const fams=uniq(dyes.map(p=>p.f)).sort((a,b)=>dyes.filter(p=>p.f===b).length-dyes.filter(p=>p.f===a).length);
-let fam=fams.includes('De Luxe')?'De Luxe':fams[0];
-const shadeName=p=>(p.n.split(/,\s*|De Luxe\s+|ESSEX,?\s+/i).filter(x=>/[а-яё]{4}/i.test(x)).pop()||p.n).replace(/\s*\d+\s*мл\.?$/,'').replace(/^Краска[- ]уход( для волос)?\s*/i,'');
+let fam=fams.includes('De Luxe')?'De Luxe':fams[0],level=null;
+const shadeName=p=>(p.n.split(/,\s*|De Luxe\s+|ESSEX,?\s+/i).filter(x=>/[а-яё]{4}/i.test(x)).pop()||p.n).replace(/\s*\d+\s*мл\.?$/,'').replace(/^Краска[- ]+уход( для волос)?\s*/i,'').replace(/^\d+\/\d+[A-Z]?\s+/,'');
 function now(){$('now').hidden=!sel;if(sel)$('now').innerHTML=`<i style="background:${hair(sel.l,sel.t)}"></i><p><span class="name">${esc(sel.s)} · ${esc(shadeName(sel))}</span>${rub(sel.p)}</p><button class="buy" data-add="${sel.id}">${cart[sel.id]?'В корзине '+cart[sel.id]:'В корзину'}</button>`}
 const cache={};
 function lockImg(c){
@@ -235,8 +245,11 @@ function palette(){
   $('fams').innerHTML=fams.map(f=>`<button class="${f===fam?'on':''}" data-fam="${esc(f)}">${esc(f)}</button>`).join('');
   const all=dyes.filter(p=>p.f===fam);
   const order=l=>l>10?-1-l/100:l===0?-5:l;
-  $('levels').innerHTML=uniq(all.map(p=>p.l)).sort((a,b)=>order(b)-order(a)).map(l=>`<div class="lvl"><div><b>${l}</b><small>${LV[l]||'экстра-красные'}</small></div><div class="locks">`+
-    all.filter(p=>p.l===l).map(p=>`<button class="lock ${p===sel?'on':''}" data-pick="${p.id}" title="${esc(p.n)}"><img src="${lockImg(hair(p.l,p.t))}" alt=""><span>${esc(p.s)}</span></button>`).join('')+'</div></div>').join('')}
+  const lv=uniq(all.map(p=>p.l)).sort((a,b)=>order(b)-order(a));
+  if(!lv.includes(level))level=lv[0];
+  $('lvls').innerHTML=lv.map(l=>`<button class="${l===level?'on':''}" data-lvl="${l}">${l}</button>`).join('');
+  $('levels').innerHTML=`<div class="lvl"><div><b>${level}</b><small>${LV[level]||'экстра-красные'}</small></div><div class="locks">`+
+    all.filter(p=>p.l===level).map(p=>`<button class="lock ${p===sel?'on':''}" data-pick="${p.id}" title="${esc(p.n)}"><img src="${lockImg(hair(p.l,p.t))}" alt=""><span>${esc(p.s)}</span></button>`).join('')+'</div></div>'}
 
 /* ---------- рецепт: правила по названиям, не ИИ ---------- */
 const GOALS=[['Сохранить цвет после окрашивания',/color|цвета|окрашен/i],['Блонд и осветлённые волосы',/blond|блонд/i],['Сухость и ломкость',/repair|восстанов|aqua|увлажн|hydro|miracle/i],
@@ -277,6 +290,16 @@ function pack(p){
     (pct||vol?T(ly+17,esc(pct||vol+(/\d\s*мл/.test(n)?' мл':' г')),pct?11:5.5):'');
   return svg(body,s)}
 const svg=(b,s)=>`<svg viewBox="0 0 100 130"><g transform="translate(${50-50*s} ${128-128*s}) scale(${s})" stroke="#141414" stroke-width=".7" stroke-linejoin="round">${b.replace(/<text /g,'<text stroke="none" text-anchor="middle" font-family="Jost" ')}</g></svg>`;
+function title(p){
+  if(p.s)return [p.f,p.s+' '+shadeName(p).replace(/\bESTEL\b[A-Z ]*/,'').replace(p.s,'').replace(/\s+/g,' ').trim(),(p.n.match(/(\d+)\s*мл/)||[])[0]||''];
+  let n=p.n,vol='';
+  n=n.replace(/[,\s]*\(?\s*(\d+(?:[.,]\d+)?)\s*(мл|г)\.?\s*\)?\s*\.?$/i,(m,v,u)=>{vol=v+' '+u;return ''});
+  const masked=n.replace(/["«“][^"»”]*["»”]/g,m=>'_'.repeat(m.length));
+  const runs=[...masked.matchAll(/(?:(?<![A-Za-zА-Яа-яЁё])(?!SPF)[A-ZА-ЯЁ][A-ZА-ЯЁ’'.\-]+(?![a-zа-яё])\s*)+/g)];
+  const m=runs.find(x=>x[0].includes('ESTEL')&&x[0].trim()!=='ESTEL')||runs.sort((a,b)=>b[0].length-a[0].length)[0];
+  const line=m?m[0].replace(/ESTEL\s*/,'').trim():'';
+  const short=(m?n.slice(0,m.index)+' '+n.slice(m.index+m[0].length):n).replace(/\bESTEL\b/g,' ').replace(/\s+/g,' ').replace(/\s+([,)])/g,'$1').replace(/ \.(?=\S)/g,'. ').trim();
+  return short.length<6?['',p.n.replace(/\bESTEL\s*/,''),vol]:[line,short,vol]}
 let cat='Уход за волосами',kind='Все',shown=8;
 function filtered(){
   const words=$('q').value.toLowerCase().replace(/ё/g,'е').split(/\s+/).filter(Boolean);
@@ -291,7 +314,7 @@ function shelf(){
   $('kinds').innerHTML=(ks.length>1?['Все',...ks]:[]).map(k=>`<button class="${k===kind?'on':''}" data-kind="${k}">${k}</button>`).join('');
   const res=filtered();
   $('found').textContent='Товаров: '+res.length;
-  $('grid').innerHTML=res.slice(0,shown).map(p=>`<div class="item"><div class="pack">${pack(p)}</div><p class="name">${esc(p.n)}</p><div class="price">${rub(p.p)}</div><button class="add ${cart[p.id]?'in':''}" data-add="${p.id}">${cart[p.id]?'В корзине '+cart[p.id]:'В корзину'}</button></div>`).join('');
+  $('grid').innerHTML=res.slice(0,shown).map(p=>{const[l,n,v]=title(p);return `<div class="item"><div class="pack">${pack(p)}</div>${l?`<small class="line">${esc(l)}</small>`:''}<p class="name" title="${esc(p.n)}">${esc(n)}</p><div class="price">${rub(p.p)}<span>${esc(v)}</span></div><button class="add ${cart[p.id]?'in':''}" data-add="${p.id}">${cart[p.id]?'В корзине '+cart[p.id]:'В корзину'}</button></div>`}).join('');
   $('more').style.display=res.length>shown?'block':'none'}
 
 /* ---------- чек ---------- */
@@ -302,11 +325,24 @@ function save(){try{localStorage.setItem('profl',JSON.stringify(cart))}catch(e){
 let timer;
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),1400)}
 function show(h){$('body').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()}
+const isOx=p=>p.c==='Окислители и пудры'&&/оксигент|активатор \d|активатор для (волос )?\d|активатор (sensation|de luxe)/i.test(p.n)&&!/краска|пастельн/i.test(p.n);
+const needs=p=>p.s&&p.f!=='Newtone';
+function oxFor(f){
+  const re=f==='Princess Essex'?/essex/i:f==='Sensation'?/sensation/i:f.startsWith('Alpha')?/alpha/i:/de luxe/i;
+  return P.filter(p=>isOx(p)&&re.test(p.n)&&(f==='Sensation'||!/sensation/i.test(p.n)))
+    .sort((a,b)=>(/1000/.test(a.n)-/1000/.test(b.n))||parseFloat((a.n.match(/[\d,]+\s*%/)||['0'])[0].replace(',','.'))-parseFloat((b.n.match(/[\d,]+\s*%/)||['0'])[0].replace(',','.')))}
+let oxFam=null,oxAsked=false;
+function oxSheet(f){
+  oxFam=f;
+  show('<h3>Окислитель</h3><p>Краска '+esc(f)+' работает вместе с окислителем той же линии. Обычно: 3% — тон в тон или темнее, 6% — светлее на тон, 9% — на два, 12% — на три. Если сомневаетесь, спросите мастера.</p>'+
+    oxFor(f).map(p=>{const pct=(p.n.match(/[\d,]+\s*%/)||[''])[0],v=(p.n.match(/(\d+)\s*мл/)||[''])[0];
+      return `<div class="oxr"><span><b>${/активатор/i.test(p.n)?'Активатор':'Оксигент'} ${pct}</b><small>${v} · ${rub(p.p)}</small></span><button class="buy" data-oxadd="${p.id}">${cart[p.id]?'В корзине '+cart[p.id]:'Добавить'}</button></div>`}).join('')+
+    '<button class="buy ghost" data-cart="1" style="width:100%;margin-top:16px">Перейти в корзину</button>')}
 function check(){
   const l=lines();
   if(!l.length)return show('<h3>Корзина</h3><p>Пока пусто.</p>');
   const local=l.some(x=>risky(x[0]));
-  const needOx=l.some(x=>x[0].s)&&!l.some(x=>x[0].c==='Окислители и пудры');
+  const dye1=l.find(x=>needs(x[0])),needOx=dye1&&!l.some(x=>isOx(x[0]));
   show('<h3>Корзина</h3>'+l.map(([p,q])=>`<div class="pos"><span class="name">${esc(p.n)}</span><div><span><button data-q="${p.id}" data-d="-1">−</button>${q}<button data-q="${p.id}" data-d="1">+</button></span><b>${rub(p.p*q)}</b></div></div>`).join('')+
    (needOx?'<div class="warn">К краске нужен окислитель. <button class="link" data-ox="1">Выбрать</button></div>':'')+
    `<div class="sum"><span>Итого</span><b>${rub(l.reduce((s,x)=>s+x[0].p*x[1],0))}</b></div>
@@ -321,7 +357,10 @@ function refresh(){save();now();shelf()}
 function choose(p){sel=p;now();dye(p);document.querySelectorAll('.lock').forEach(b=>b.classList.toggle('on',+b.dataset.pick===p.id))}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.add){cart[d.add]=(cart[d.add]||0)+1;refresh();toast('Добавлено в корзину')}
+  if(d.add){cart[d.add]=(cart[d.add]||0)+1;refresh();toast('Добавлено в корзину');const a=P[d.add];if(needs(a)&&!oxAsked&&!lines().some(x=>isOx(x[0]))){oxAsked=true;oxSheet(a.f)}}
+  else if(d.oxadd){cart[d.oxadd]=(cart[d.oxadd]||0)+1;refresh();oxSheet(oxFam);toast('Добавлено в корзину')}
+  else if(d.cart)check();
+  else if(d.lvl){level=+d.lvl;palette()}
   else if(d.pick)choose(P[d.pick]);
   else if(b.id==='wash')wash();
   else if(d.fam){fam=d.fam;palette()}
@@ -332,7 +371,7 @@ document.addEventListener('click',e=>{
   else if(d.again)quiz();
   else if(d.set){d.set.split(',').forEach(i=>cart[i]=(cart[i]||0)+1);refresh();check()}
   else if(d.q){cart[d.q]+=+d.d;if(cart[d.q]<1)delete cart[d.q];refresh();check()}
-  else if(d.ox){$('dlg').close();cat='Окислители и пудры';kind='Все';shown=8;$('q').value='';shelf();$('shelf').scrollIntoView()}
+  else if(d.ox){const x=lines().find(x=>needs(x[0]));if(x)oxSheet(x[0].f)}
   else if(b.id==='more'){shown+=8;shelf()}
   else if(b.id==='cartbtn')check();
   else if(b.id==='close')$('dlg').close()});
@@ -376,14 +415,10 @@ function wash(){cancelAnimationFrame(frame);gx.drawImage(pic.base,0,0);$('wash')
 for(const k in HERO){pic[k]=new Image();pic[k].onload=init;pic[k].src=HERO[k]}
 
 refresh();palette();quiz();
-function enter(to){const i=$('intro');if(i.classList.contains('out'))return;
-  i.classList.add('out');document.documentElement.style.overflow='';
-  if(to)document.querySelector(to).scrollIntoView();
-  setTimeout(()=>i.hidden=true,650)}
-$('intro').addEventListener('click',e=>{const a=e.target.closest('a');e.preventDefault();enter(a&&a.getAttribute('href'))});
-['wheel','touchmove'].forEach(n=>$('intro').addEventListener(n,()=>enter(),{passive:true}));
-addEventListener('keydown',()=>enter(),{once:true});
-document.fonts.ready.then(shelf);
+$('total').textContent=P.length.toLocaleString('ru-RU');
+const head=()=>document.documentElement.style.setProperty('--head',document.querySelector('header').offsetHeight+'px');
+head();addEventListener('resize',head);
+document.fonts.ready.then(()=>{head();shelf()});
 </script>
 </body>
 </html>
